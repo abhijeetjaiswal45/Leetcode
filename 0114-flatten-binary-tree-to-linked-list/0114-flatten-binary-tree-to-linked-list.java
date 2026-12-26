@@ -16,21 +16,23 @@
 class Solution {
     public void flatten(TreeNode root) {
         if(root==null) return;
-        TreeNode a=root.left;
-        TreeNode b=root.right;
-        root.left=null;
-        root.right=null;
-        flatten(a);
-        flatten(b);
-        if(a!=null) {
-        root.right=a;
-        TreeNode last=root;
-        while(last.right!=null) {
-            last=last.right;
+        List<TreeNode> arr=new ArrayList<>();
+        dfs(root,arr);
+        for(int i=0;i<arr.size()-1;i++) {
+            TreeNode a=arr.get(i);
+            TreeNode b=arr.get(i+1);
+            a.right=b;
+            a.left=null;
         }
-            last.right=b;
-        } else {
-            root.right=b;
-        }
+        TreeNode last=arr.get(arr.size() - 1);
+        last.left=null;
+        last.right=null;
+    }
+
+    private void dfs(TreeNode root, List<TreeNode> arr) {
+        if(root==null) return;
+        arr.add(root);
+        dfs(root.left,arr);
+        dfs(root.right,arr);
     }
 }
