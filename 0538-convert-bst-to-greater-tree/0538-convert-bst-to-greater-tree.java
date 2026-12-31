@@ -14,23 +14,19 @@
  * }
  */
 class Solution {
+    int sum;
     public TreeNode convertBST(TreeNode root) {
-        ArrayList<TreeNode> arr=new ArrayList<>();
-        revInorder(root,arr);
-        if (arr.isEmpty()) return root;
-        int sum=arr.get(0).val;
-        for(int i=1;i<arr.size();i++) {
-            int val=arr.get(i).val;
-            sum+=val;
-            arr.get(i).val=sum;
-        }
+        sum=0;
+        revInorder(root);
         return root;
     }
 
-    private void revInorder(TreeNode root, ArrayList<TreeNode> arr) {
+    private void revInorder(TreeNode root) {
         if(root==null) return;
-        revInorder(root.right,arr);
-        arr.add(root);
-        revInorder(root.left,arr);
+        revInorder(root.right);
+        int val=root.val;
+        sum+=val;
+        root.val=sum;
+        revInorder(root.left);
     }
 }
