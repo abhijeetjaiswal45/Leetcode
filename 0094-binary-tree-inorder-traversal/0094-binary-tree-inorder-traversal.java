@@ -15,15 +15,33 @@
  */
 class Solution {
     public List<Integer> inorderTraversal(TreeNode root) {
-        List<Integer> ls=new ArrayList<>();
-        ans(root,ls);
-        return ls;
+        List<Integer> arr=new ArrayList<>();
+        helper(root,arr);
+        return arr;
     }
 
-    private void ans(TreeNode root, List<Integer> ls) {
-        if(root==null) return;
-        ans(root.left,ls);
-        ls.add(root.val);
-        ans(root.right,ls);
-    }
+    private void helper(TreeNode root,List<Integer> arr) {
+        TreeNode curr=root;
+        while(curr!=null) {
+            if(curr.left!=null) {
+            TreeNode prec=curr.left;
+            while(prec.right!=null && prec.right!=curr) {
+                prec=prec.right;
+            }
+            if(prec.right==null) {
+                prec.right=curr;
+                curr=curr.left;
+            }
+            else {
+                prec.right=null;
+                arr.add(curr.val);
+                curr=curr.right;
+            }
+        }
+        else {
+            arr.add(curr.val);
+            curr=curr.right;
+        }
+     }
+  }
 }
